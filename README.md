@@ -58,7 +58,14 @@ Upload `sketch_jul13a/sketch_jul13a.ino` to an Arduino and connect one servo per
 | Blue | 10 |
 | Red | 11 |
 
-Plug the Arduino in before starting the app, which finds it automatically. If it doesn't recognise an Arduino, it uses the first serial device it finds, so unplug any others. With no serial device, it runs as an on-screen demo.
+Plug the Arduino in before starting the app, which finds it automatically. Without one, it runs as an on-screen demo.
+
+If your board isn't found, set `WASTE_PORT` to its port before starting the app. In PowerShell:
+
+```powershell
+$env:WASTE_PORT = "COM5"
+python app.py
+```
 
 ## Training your own model
 

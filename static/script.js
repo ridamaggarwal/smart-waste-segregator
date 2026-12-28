@@ -4,7 +4,7 @@
  * States: IDLE -> CLASSIFIED -> READY (bin auto-opens) -> RESETTING -> IDLE
  *
  * Display is BIN-only (green/blue/red): the model recognises the specific item
- * under the hood for a 99% correct bin, but the UI never shows the material —
+ * under the hood for a 97% correct bin, but the UI never shows the material —
  * so a metal read as plastic still correctly shows BLUE.
  */
 

@@ -64,8 +64,8 @@ def bin_of(item):
 
 app = Flask(__name__, template_folder=_res("templates"), static_folder=_res("static"))
 
-# Phase 2: Auto-detect Arduino serial port
-hardware = HardwareController(port="AUTO")
+# Phase 2: Auto-detect Arduino serial port (set WASTE_PORT, e.g. COM5, to choose one)
+hardware = HardwareController(port=os.environ.get("WASTE_PORT") or "AUTO")
 
 # ---------------------------------------------------------------------------
 # Model loading. Prefers ONNX (onnxruntime, no torch) for the portable build;

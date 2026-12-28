@@ -24,6 +24,14 @@ CLOSE_ANGLE = 90
 
 BINS = ("green", "blue", "red")
 
+# USB maker IDs of Arduino boards and the USB chips used on common clones.
+ARDUINO_VENDOR_IDS = {
+    0x2341, 0x2A03,   # Arduino
+    0x1A86,           # CH340 / CH341
+    0x0403,           # FTDI
+    0x10C4,           # CP210x
+}
+
 
 class HardwareController:
     def __init__(self, port: str | None = None, baud: int = 9600):
@@ -48,17 +56,17 @@ class HardwareController:
             if self.port == "AUTO":
                 ports = serial.tools.list_ports.comports()
                 for p in ports:
-                    # Look for standard Arduino signatures
+                    # Only accept known boards: other ports may be Bluetooth
+                    # links or unrelated devices.
                     desc = (p.description or "").lower()
-                    hwid = (p.hwid or "").lower()
-                    if "arduino" in desc or "ch340" in desc or "usb serial" in desc:
+                    if p.vid in ARDUINO_VENDOR_IDS or "arduino" in desc or "ch340" in desc:
                         target_port = p.device
                         break
-                if not target_port and ports:
-                    target_port = ports[0].device # Fallback to first available
-                    
+
                 if not target_port:
-                    log.error("Hardware: Auto-detect failed! No COM ports found. Ensure Arduino is plugged in.")
+                    log.warning("Hardware: no Arduino found, so bins will only open on screen. "
+                                "If one is plugged in, set WASTE_PORT to its port (ports found: %s).",
+                                ", ".join(p.device for p in ports) or "none")
                     return
                 self.port = target_port
                 
