@@ -1,0 +1,15 @@
+__pycache__/
+build/
+dist/
+
+# Photos and datasets
+dataset/
+captures/
+captures_clean/
+archive*/
+ewaste/
+TrashBox-main/
+WhatsApp*/
+
+# Training checkpoints (the app uses the .onnx and .npz files)
+*.pt

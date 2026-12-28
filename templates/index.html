@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Waste Segregator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%99%BB%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="app-header wrap">
+    <div class="brand">
+      <div class="logo">♻</div>
+      <div>
+        <h1>Smart Waste Segregator</h1>
+        <div class="subtitle">Recognises the item, then drops it in the right bin</div>
+      </div>
+    </div>
+    <div id="mode-badge" class="mode-badge {{ mode }}">
+      <span class="dot"></span><span id="mode-label">{{ 'AI model' if mode == 'model' else 'Demo mode' }}</span>
+    </div>
+  </header>
+
+  <!-- STAGE -->
+  <section class="stage-grid wrap">
+    <!-- CAMERA -->
+    <div class="camera-card">
+      <div class="camera-frame">
+        <video id="video" autoplay playsinline muted></video>
+        <img id="frozen" alt="captured frame" hidden />
+        <canvas id="canvas" hidden></canvas>
+        <canvas id="overlay" class="cam-overlay"></canvas>
+        <div class="cam-grid"></div>
+        <div class="hud tl"></div><div class="hud tr"></div>
+        <div class="hud bl"></div><div class="hud br"></div>
+        <div id="scan" class="scan-line"></div>
+        <div class="status-pill" id="status-pill">
+          <span class="dot" id="pill-dot"></span>
+          <span class="label" id="pill-label">WATCHING</span>
+        </div>
+        <div class="cam-bottom">
+          <span id="cam-status">Starting camera…</span>
+          <div class="pips">
+            <div class="pip" id="pip1"></div>
+            <div class="pip" id="pip2"></div>
+            <div class="pip" id="pip3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="result-card" id="result-card">
+      <div class="result-empty" id="result-empty">
+        <div class="icon" id="idle-icon">⌕</div>
+        <div>
+          <div class="title" id="idle-title">Waiting for an item</div>
+          <div class="sub" id="idle-sub">center the item so it fills the box, and hold steady</div>
+        </div>
+      </div>
+
+      <div class="result-full" id="result-full" hidden>
+        <div class="result-head">
+          <span class="result-swatch" id="result-swatch"></span>
+          <div>
+            <div class="result-eyebrow">Detected</div>
+            <div class="result-bin" id="result-bin">BLUE BIN</div>
+            <div class="result-desc" id="result-desc">Dry / Recyclable</div>
+          </div>
+        </div>
+        <div class="conf-block">
+          <div class="conf-row">
+            <span class="conf-label">How sure the AI is</span>
+            <span class="conf-pct" id="result-conf">0%</span>
+          </div>
+          <div class="conf-track"><div class="conf-fill" id="conf-fill"></div></div>
+        </div>
+      </div>
+
+      <!-- Big, unmistakable OPEN banner (shown while the bin flap is open) -->
+      <div class="open-banner" id="open-banner" hidden>
+        <div class="open-flap"><span class="open-flap-lip"></span></div>
+        <div class="open-title"><span id="open-bin-name">GREEN BIN</span> IS OPEN</div>
+        <div class="open-sub">drop the item in now</div>
+        <div class="open-count" id="open-count">closing in 4s</div>
+      </div>
+      <div class="ready-footer" id="ready-footer"></div>
+    </div>
+  </section>
+
+  <!-- BINS (each = one physical servo-driven flap) -->
+  <section class="bins-grid wrap">
+    <div class="bin-card" id="bin-green" style="--bc:#21c063">
+      <div class="bin-lid"></div>
+      <div class="bin-swatch"></div>
+      <div class="bin-text"><div class="bin-label">GREEN BIN</div><div class="bin-desc">Wet / food waste</div></div>
+      <div class="bin-state" id="state-green">CLOSED</div>
+    </div>
+    <div class="bin-card" id="bin-blue" style="--bc:#2f6fed">
+      <div class="bin-lid"></div>
+      <div class="bin-swatch"></div>
+      <div class="bin-text"><div class="bin-label">BLUE BIN</div><div class="bin-desc">Dry / recyclable</div></div>
+      <div class="bin-state" id="state-blue">CLOSED</div>
+    </div>
+    <div class="bin-card" id="bin-red" style="--bc:#e5484d">
+      <div class="bin-lid"></div>
+      <div class="bin-swatch"></div>
+      <div class="bin-text"><div class="bin-label">RED BIN</div><div class="bin-desc">Hazardous (batteries)</div></div>
+      <div class="bin-state" id="state-red">CLOSED</div>
+    </div>
+  </section>
+
+  <script>window.APP_MODE = "{{ mode }}";</script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

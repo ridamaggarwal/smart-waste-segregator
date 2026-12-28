@@ -1,0 +1,29 @@
+# Smart Waste Segregator — dependencies
+#
+#   py -m pip install -r requirements.txt
+#
+# TWO ways to use this project:
+#
+# 1. RUN THE DEMO with no prerequisites at all -> use the packaged app in
+#    dist/SmartWasteSegregator/ (double-click the .exe; no Python needed).
+#
+# 2. RUN FROM SOURCE (dev) -> the app only needs these five at runtime, because
+#    inference uses the exported ONNX model via onnxruntime (no torch needed):
+flask==3.0.2
+numpy
+pillow
+onnxruntime
+pyserial        # talks to the Arduino
+
+# --- Training / tooling only (NOT needed to run the app) -------------------
+# Retraining, evaluating, ONNX export and the OOD bank need PyTorch etc.
+# The GPU build of torch trains far faster (see note below).
+torch
+torchvision
+onnx            # only for tools/export_onnx.py
+opencv-python   # tools (dataset sorting / cleaning)
+scikit-learn    # tools/clean_dataset.py
+matplotlib      # training curve / confusion matrix
+#
+# For an NVIDIA GPU, install the CUDA torch build for fast training:
+#   py -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
